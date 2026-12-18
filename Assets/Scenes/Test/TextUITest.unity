@@ -204,7 +204,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 50
+  m_fontSize: 46.95
   m_fontSizeBase: 50
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -565,6 +565,7 @@ MonoBehaviour:
   window: {fileID: 2018008361}
   speakerText: {fileID: 2707182}
   bodyText: {fileID: 403278124}
+  charactersPerSecond: 20
 --- !u!1 &999184130
 GameObject:
   m_ObjectHideFlags: 0
