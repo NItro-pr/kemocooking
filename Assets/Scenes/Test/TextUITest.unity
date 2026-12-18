@@ -179,8 +179,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: nora
   m_TextDirection: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2100000, guid: 79459efec17a4d00a321bdcc27bbc385, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 4b02401b9aa329647b5833a61050d4d7, type: 2}
+  m_sharedMaterial: {fileID: 2100000, guid: 3b09ffda2b16d5b4994c3a47219a287e, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -318,15 +318,15 @@ MonoBehaviour:
       m_Calls: []
   m_text: "\u30B5\u30F3\u30D7\u30EB\u30C6\u30AD\u30B9\u30C8\u3060\u3088\uFF01\u5B9F\u884C\u6642\u306B\u306F\u5225\u306E\u30C6\u30AD\u30B9\u30C8\u306B\u7F6E\u304D\u63DB\u308F\u3063\u3066\u3044\u308B\u306F\u305A\u3060\u3088\uFF01\uFF01"
   m_TextDirection: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 4b02401b9aa329647b5833a61050d4d7, type: 2}
+  m_sharedMaterial: {fileID: 4242603259587717612, guid: 4b02401b9aa329647b5833a61050d4d7, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294967295
-  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
+    rgba: 4278190080
+  m_fontColor: {r: 0, g: 0, b: 0, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
