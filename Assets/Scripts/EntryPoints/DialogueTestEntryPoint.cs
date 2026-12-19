@@ -1,32 +1,21 @@
 ﻿using VContainer.Unity;
 
+/// <summary>
+/// 会話の開始処理を行う
+/// </summary>
 public sealed class DialogueTestEntryPoint : IStartable
 {
     private readonly DialogueViewModel viewModel;
+    private readonly DialogueData dialogueData;
 
-    public DialogueTestEntryPoint(DialogueViewModel viewModel)
+    public DialogueTestEntryPoint(DialogueViewModel viewModel, DialogueData dialogueData)
     {
         this.viewModel = viewModel;
+        this.dialogueData = dialogueData;
     }
 
     public void Start()
     {
-        viewModel.Show(
-            new DialogueLine
-            {
-                speaker = "nora",
-                body = "セリフのテストだよ！"
-            },
-            new DialogueLine
-            {
-                speaker = "nora",
-                body = "UIをクリックすると次のセリフが出てくるよ！"
-            },
-            new DialogueLine
-            {
-                speaker = "nora",
-                body = "リッチテキストも使えるよ！途中で文字を大きくできるよ！！！<size=150%>デカい！</size>"
-            }
-        );
+        viewModel.Show(dialogueData.Lines);
     }
 }

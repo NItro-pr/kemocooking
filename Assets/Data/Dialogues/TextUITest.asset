@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b4281ebd8498464d9c3f769c6f7e7b62, type: 3}
+  m_Name: TextUITest
+  m_EditorClassIdentifier: Assembly-CSharp::DialogueData
+  lines:
+  - speaker: nora
+    body: "セリフのテストだよ！"
+  - speaker: nora
+    body: "UIをクリックすると次のセリフが出てくるよ！"
+  - speaker: nora
+    body: "リッチテキストも使えるよ！途中で文字を大きくできるよ！！！<size=150%>デカい！</size>"

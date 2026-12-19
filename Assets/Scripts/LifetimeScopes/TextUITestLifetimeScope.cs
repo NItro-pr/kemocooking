@@ -1,10 +1,18 @@
-﻿using VContainer;
+﻿using UnityEngine;
+using VContainer;
 using VContainer.Unity;
 
 public class TextUITestLifetimeScope : LifetimeScope
 {
+    [SerializeField] private DialogueData dialogueData;
+
     protected override void Configure(IContainerBuilder builder)
     {
+        if (dialogueData == null)
+            throw new MissingReferenceException("TextUITestLifetimeScope に Dialogue Data を設定してください。");
+
+        builder.RegisterInstance(dialogueData);
+
         // ViewModelを登録
         builder.Register<DialogueViewModel>(Lifetime.Scoped);
 
