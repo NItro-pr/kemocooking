@@ -7,6 +7,7 @@ using VContainer;
 public sealed class TextUIView : MonoBehaviour
 {
     [SerializeField] private Button window;
+    [SerializeField] private Image characterImage;
     [SerializeField] private TMP_Text speakerText;
     [SerializeField] private TMP_Text bodyText;
     [SerializeField, Min(1f)] private float charactersPerSecond = 20f;
@@ -47,10 +48,13 @@ public sealed class TextUIView : MonoBehaviour
     {
         characterCount = 0;
         window.gameObject.SetActive(line != null);
+        RenderCharacter(line);
 
         if (line == null) return;
 
-        speakerText.text = line.speaker ?? string.Empty;
+        speakerText.text = line.character != null
+            ? line.character.DisplayName
+            : line.speaker ?? string.Empty;
         bodyText.text = line.body ?? string.Empty;
 
         // リッチテキストのタグを除いた文字数を使い、改行位置は全文のまま保つ。
@@ -59,5 +63,16 @@ public sealed class TextUIView : MonoBehaviour
         characterCount = bodyText.textInfo.characterCount;
         bodyText.maxVisibleCharacters = Mathf.Min(1, characterCount);
         revealStartTime = Time.unscaledTimeAsDouble;
+    }
+
+    private void RenderCharacter(DialogueLine line)
+    {
+        if (characterImage == null) return;
+
+        var sprite = line?.character != null
+            ? line.character.GetSprite(line.expression)
+            : null;
+        characterImage.sprite = sprite;
+        characterImage.enabled = sprite != null;
     }
 }

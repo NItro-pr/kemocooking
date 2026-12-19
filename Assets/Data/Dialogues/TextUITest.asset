@@ -13,9 +13,15 @@ MonoBehaviour:
   m_Name: TextUITest
   m_EditorClassIdentifier: Assembly-CSharp::DialogueData
   lines:
-  - speaker: nora
+  - character: {fileID: 11400000, guid: 62104eb2bec85e93e67db13637d7923e, type: 2}
+    expression: 0
+    speaker: ""
     body: "セリフのテストだよ！"
-  - speaker: nora
+  - character: {fileID: 11400000, guid: 62104eb2bec85e93e67db13637d7923e, type: 2}
+    expression: 1
+    speaker: ""
     body: "UIをクリックすると次のセリフが出てくるよ！"
-  - speaker: nora
+  - character: {fileID: 11400000, guid: 62104eb2bec85e93e67db13637d7923e, type: 2}
+    expression: 3
+    speaker: ""
     body: "リッチテキストも使えるよ！途中で文字を大きくできるよ！！！<size=150%>デカい！</size>"
