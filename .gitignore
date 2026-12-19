@@ -139,3 +139,6 @@ crashlytics-build.properties
 
 # Visual Studio Code folder
 .vscode/
+
+# Documents (PlantUML, etc.)
+out/
