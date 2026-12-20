@@ -17,7 +17,7 @@ public sealed class TextUIView : MonoBehaviour
     private bool IsRevealing => characterCount > 0 && bodyText.maxVisibleCharacters < characterCount;
 
     [Inject]
-    public void Bind(DialogueViewModel viewModel)
+    public void Construct(DialogueViewModel viewModel)
     {
         window.OnClickAsObservable()
             .Subscribe(_ =>
