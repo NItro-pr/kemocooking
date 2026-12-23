@@ -1,27 +1,32 @@
 ﻿using R3;
 using System;
-using UnityEngine;
 
 public sealed class MenuViewModel : IDisposable
 {
+    private readonly SettingsViewModel settings;
     private readonly ReactiveProperty<MenuPage> currentPage = new(MenuPage.Closed);
+
+    public MenuViewModel(SettingsViewModel settings)
+    {
+        this.settings = settings;
+    }
 
     public ReadOnlyReactiveProperty<MenuPage> CurrentPage => currentPage;
 
     public bool IsOpen => currentPage.Value != MenuPage.Closed;
 
-    public void Open() => currentPage.Value = MenuPage.Main;
+    public void Open() => NavigateTo(MenuPage.Main);
 
-    public void Close() => currentPage.Value = MenuPage.Closed;
+    public void Close() => NavigateTo(MenuPage.Closed);
 
-    public void OpenSave() => currentPage.Value = MenuPage.Save;
+    public void OpenSave() => NavigateTo(MenuPage.Save);
 
-    public void OpenLoad() => currentPage.Value = MenuPage.Load;
+    public void OpenLoad() => NavigateTo(MenuPage.Load);
 
-    public void OpenSettings() => currentPage.Value = MenuPage.Settings;
+    public void OpenSettings() => NavigateTo(MenuPage.Settings);
 
     public void ConfirmReturnToTitle()
-        => currentPage.Value = MenuPage.ConfirmReturnToTitle;
+        => NavigateTo(MenuPage.ConfirmReturnToTitle);
 
     /// <summary>
     /// ゲーム中はメニューを開き、メニュー表示中はゲームに戻る
@@ -29,12 +34,17 @@ public sealed class MenuViewModel : IDisposable
     /// </summary>
     public void Back()
     {
-        currentPage.Value = currentPage.Value switch
-        {
-            MenuPage.Closed => MenuPage.Main,
-            MenuPage.Main => MenuPage.Closed,
-            _ => MenuPage.Main
-        };
+        NavigateTo(currentPage.Value == MenuPage.Main ? MenuPage.Closed : MenuPage.Main);
+    }
+
+    private void NavigateTo(MenuPage next)
+    {
+        if (currentPage.Value == next) return;
+
+        // 設定画面を離れるときに自動保存し、失敗したら画面に留まる。
+        if (currentPage.Value == MenuPage.Settings && !settings.Save()) return;
+
+        currentPage.Value = next;
     }
 
     public void Dispose() => currentPage.Dispose();

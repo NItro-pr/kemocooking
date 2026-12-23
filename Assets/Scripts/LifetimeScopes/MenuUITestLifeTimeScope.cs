@@ -1,5 +1,4 @@
-﻿using UnityEngine;
-using VContainer;
+﻿using VContainer;
 using VContainer.Unity;
 
 public class MenuUITestLifeTimeScope : LifetimeScope
@@ -8,9 +7,11 @@ public class MenuUITestLifeTimeScope : LifetimeScope
     {
         //ViewModelを登録
         builder.Register<MenuViewModel>(Lifetime.Scoped);
+        builder.Register<SettingsViewModel>(Lifetime.Scoped);
 
         //シーン上のViewを登録
         builder.RegisterComponentInHierarchy<MenuView>();
+        builder.RegisterComponentInHierarchy<SettingsView>();
 
         //入力処理を登録
         builder.RegisterEntryPoint<MenuUITestEntryPoint>(Lifetime.Scoped);
