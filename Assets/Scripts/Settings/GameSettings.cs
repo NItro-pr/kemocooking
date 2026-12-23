@@ -14,12 +14,14 @@ public sealed class GameSettings : IDisposable
     private readonly GameSettingsRepository repository = new();
 
     // 設定値の保持
+    private readonly ReactiveProperty<float> masterVolume = new();
     private readonly ReactiveProperty<float> bgmVolume = new();
     private readonly ReactiveProperty<float> seVolume = new();
     private readonly ReactiveProperty<float> uiVolume = new();
     private readonly ReactiveProperty<float> textSpeed = new();
 
     // 外部には読み取り専用で公開
+    public ReadOnlyReactiveProperty<float> MasterVolume => masterVolume;
     public ReadOnlyReactiveProperty<float> BgmVolume => bgmVolume;
     public ReadOnlyReactiveProperty<float> SeVolume => seVolume;
     public ReadOnlyReactiveProperty<float> UiVolume => uiVolume;
@@ -35,11 +37,15 @@ public sealed class GameSettings : IDisposable
 
     private void Apply(GameSettingsData data)
     {
+        SetMasterVolume(data.masterVolume);
         SetBgmVolume(data.bgmVolume);
         SetSeVolume(data.seVolume);
         SetUiVolume(data.uiVolume);
         SetTextSpeed(data.textSpeed);
     }
+
+    public void SetMasterVolume(float value)
+        => masterVolume.Value = Clamp(value, 0f, 1f);
 
     public void SetBgmVolume(float value)
         => bgmVolume.Value = Clamp(value, 0f, 1f);
@@ -70,6 +76,7 @@ public sealed class GameSettings : IDisposable
     {
         return repository.Save(new GameSettingsData
         {
+            masterVolume = masterVolume.Value,
             bgmVolume = bgmVolume.Value,
             seVolume = seVolume.Value,
             uiVolume = uiVolume.Value,
@@ -79,6 +86,7 @@ public sealed class GameSettings : IDisposable
 
     public void Dispose()
     {
+        masterVolume.Dispose();
         bgmVolume.Dispose();
         seVolume.Dispose();
         uiVolume.Dispose();

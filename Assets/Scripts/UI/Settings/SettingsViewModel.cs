@@ -11,6 +11,9 @@ public sealed class SettingsViewModel : System.IDisposable
     public ReadOnlyReactiveProperty<bool> SaveFailed => saveFailed;
 
     // 設定値を読み取り専用で公開
+    public ReadOnlyReactiveProperty<float> MasterVolume
+        => settings.MasterVolume;
+
     public ReadOnlyReactiveProperty<float> BgmVolume
         => settings.BgmVolume;
 
@@ -27,6 +30,9 @@ public sealed class SettingsViewModel : System.IDisposable
     {
         this.settings = settings;
     }
+
+    public void SetMasterVolume(float value)
+        => settings.SetMasterVolume(value);
 
     public void SetBgmVolume(float value)
         => settings.SetBgmVolume(value);

@@ -10,6 +10,7 @@ using VContainer.Unity;
 public sealed class AudioVolumeController : IStartable, IDisposable
 {
     // AudioMixerの公開パラメータ名
+    private const string MasterVolumeKey = "MasterVolume";
     private const string BgmVolumeKey = "BgmVolume";
     private const string SeVolumeKey = "SeVolume";
     private const string UiVolumeKey = "UiVolume";
@@ -40,6 +41,11 @@ public sealed class AudioVolumeController : IStartable, IDisposable
 
         // 設定が変更されたらAudioMixerに反映する
         // Pure C# の購読を解除するためにはCompositeDisposableを使う
+        // マスター音量
+        settings.MasterVolume
+            .Subscribe(value => SetVolume(MasterVolumeKey, value))
+            .AddTo(disposables);
+
         // BGM音量
         settings.BgmVolume
             .Subscribe(value => SetVolume(BgmVolumeKey, value))
