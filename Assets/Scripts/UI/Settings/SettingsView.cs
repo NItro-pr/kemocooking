@@ -11,12 +11,14 @@ using VContainer;
 public sealed class SettingsView : MonoBehaviour
 {
     [Header("Sliders")]
+    [SerializeField] private Slider masterSlider;
     [SerializeField] private Slider bgmSlider;
     [SerializeField] private Slider seSlider;
     [SerializeField] private Slider uiSlider;
     [SerializeField] private Slider textSpeedSlider;
 
     [Header("Value Texts")]
+    [SerializeField] private TMP_Text masterValueText;
     [SerializeField] private TMP_Text bgmValueText;
     [SerializeField] private TMP_Text seValueText;
     [SerializeField] private TMP_Text uiValueText;
@@ -30,41 +32,15 @@ public sealed class SettingsView : MonoBehaviour
     public void Construct(SettingsViewModel viewModel)
     {
         // スライダーの接続
-        BindSlider(
-            bgmSlider,
-            viewModel.BgmVolume,
-            viewModel.SetBgmVolume);
-
-        BindSlider(
-            seSlider,
-            viewModel.SeVolume,
-            viewModel.SetSeVolume);
-
-        BindSlider(
-            uiSlider,
-            viewModel.UiVolume,
-            viewModel.SetUiVolume);
+        BindVolumeSlider(masterSlider, masterValueText, viewModel.MasterVolume, viewModel.SetMasterVolume);
+        BindVolumeSlider(bgmSlider, bgmValueText, viewModel.BgmVolume, viewModel.SetBgmVolume);
+        BindVolumeSlider(seSlider, seValueText, viewModel.SeVolume, viewModel.SetSeVolume);
+        BindVolumeSlider(uiSlider, uiValueText, viewModel.UiVolume, viewModel.SetUiVolume);
 
         BindSlider(
             textSpeedSlider,
             viewModel.TextSpeed,
             viewModel.SetTextSpeed);
-
-        // 設定値の表示
-        viewModel.BgmVolume
-            .Subscribe(value =>
-                bgmValueText.text = $"{value * 100f:F0}%")
-            .AddTo(this);
-
-        viewModel.SeVolume
-            .Subscribe(value =>
-                seValueText.text = $"{value * 100f:F0}%")
-            .AddTo(this);
-
-        viewModel.UiVolume
-            .Subscribe(value =>
-                uiValueText.text = $"{value * 100f:F0}%")
-            .AddTo(this);
 
         viewModel.TextSpeed
             .Subscribe(value =>
@@ -81,7 +57,18 @@ public sealed class SettingsView : MonoBehaviour
             .AddTo(this);
     }
 
-    private void OnEnable() => bgmSlider.Select();
+    private void OnEnable() => masterSlider.Select();
+
+    private void BindVolumeSlider(
+        Slider slider,
+        TMP_Text valueText,
+        ReadOnlyReactiveProperty<float> volume,
+        Action<float> setter)
+    {
+        BindSlider(slider, volume, setter);
+        volume.Subscribe(value => valueText.text = $"{value * 100f:F0}%")
+            .AddTo(this);
+    }
 
     /// <summary>
     /// スライダーと設定値を双方向に接続する
