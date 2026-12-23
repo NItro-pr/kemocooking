@@ -65,3 +65,7 @@ Ex. `feat/add-enemy`
 
 ### コード規則
 
+- Scriptについて
+  - Assets/Scripts以下に書いてください
+  - ここはアセンブリが別になっています
+  - 詳しくはdocs/Assembly.mdを読んでください
