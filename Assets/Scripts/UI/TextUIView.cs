@@ -9,16 +9,20 @@ public sealed class TextUIView : MonoBehaviour
     [SerializeField] private Button window;
     [SerializeField] private TMP_Text speakerText;
     [SerializeField] private TMP_Text bodyText;
-    [SerializeField, Min(1f)] private float charactersPerSecond = 20f;
 
+    private float charactersPerSecond;
     private int characterCount;
-    private double revealStartTime;
+    private double revealedCharacters;
 
     private bool IsRevealing => characterCount > 0 && bodyText.maxVisibleCharacters < characterCount;
 
     [Inject]
-    public void Construct(DialogueViewModel viewModel)
+    public void Construct(DialogueViewModel viewModel, GameSettings settings)
     {
+        settings.TextSpeed
+            .Subscribe(speed => charactersPerSecond = speed)
+            .AddTo(this);
+
         window.OnClickAsObservable()
             .Subscribe(_ =>
             {
@@ -38,9 +42,9 @@ public sealed class TextUIView : MonoBehaviour
     {
         if (!IsRevealing) return;
 
-        var elapsed = Time.unscaledTimeAsDouble - revealStartTime;
-        var visible = 1 + (int)(elapsed * charactersPerSecond);
-        bodyText.maxVisibleCharacters = Mathf.Min(visible, characterCount);
+        // 速度変更が表示済みの文字に影響しないよう、フレームごとに加算する。
+        revealedCharacters += Time.unscaledDeltaTime * charactersPerSecond;
+        bodyText.maxVisibleCharacters = Mathf.Min((int)revealedCharacters, characterCount);
     }
 
     private void Render(DialogueLine line)
@@ -57,7 +61,7 @@ public sealed class TextUIView : MonoBehaviour
         bodyText.maxVisibleCharacters = int.MaxValue;
         bodyText.ForceMeshUpdate();
         characterCount = bodyText.textInfo.characterCount;
-        bodyText.maxVisibleCharacters = Mathf.Min(1, characterCount);
-        revealStartTime = Time.unscaledTimeAsDouble;
+        revealedCharacters = Mathf.Min(1, characterCount);
+        bodyText.maxVisibleCharacters = (int)revealedCharacters;
     }
 }

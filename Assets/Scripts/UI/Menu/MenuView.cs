@@ -50,6 +50,7 @@ public class MenuView : MonoBehaviour
 
     private void Render(MenuPage page)
     {
+        bool fromSettings = settingsPanel.activeSelf;
         menuRoot.SetActive(page != MenuPage.Closed);
 
         mainPanel.SetActive(page == MenuPage.Main);
@@ -57,5 +58,8 @@ public class MenuView : MonoBehaviour
         loadPanel.SetActive(page == MenuPage.Load);
         settingsPanel.SetActive(page == MenuPage.Settings);
         confirmPanel.SetActive(page == MenuPage.ConfirmReturnToTitle);
+
+        if (page == MenuPage.Main)
+            (fromSettings ? settingsButton : resumeButton).Select();
     }
 }
