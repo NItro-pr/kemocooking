@@ -1,0 +1,12 @@
+{
+  "name": "KemoCooking.Cooking.Tests",
+  "references": [
+    "KemoCooking.Cooking"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "optionalUnityReferences": [
+    "TestAssemblies"
+  ]
+}
