@@ -13,10 +13,6 @@ public class TextUITestLifetimeScope : LifetimeScope
 
         builder.RegisterInstance(dialogueData);
 
-        // テストシーンを単独で起動する場合も設定を読み込む。
-        if (!builder.Exists(typeof(GameSettings), findParentScopes: true))
-            builder.Register<GameSettings>(Lifetime.Scoped);
-
         // ViewModelを登録
         builder.Register<DialogueViewModel>(Lifetime.Scoped);
 
