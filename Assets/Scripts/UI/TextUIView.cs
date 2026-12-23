@@ -47,7 +47,7 @@ public sealed class TextUIView : MonoBehaviour
         bodyText.maxVisibleCharacters = Mathf.Min((int)revealedCharacters, characterCount);
     }
 
-    private void Render(DialogueLine line)
+    private void Render(DialogueLine? line)
     {
         characterCount = 0;
         window.gameObject.SetActive(line != null);
