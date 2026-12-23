@@ -48,3 +48,4 @@ MonoBehaviour:
     TypeName: 
   autoRun: 1
   autoInjectGameObjects: []
+  audioMixer: {fileID: 24100000, guid: f4b606c73f1c2da438cc912da1bf8c91, type: 2}
