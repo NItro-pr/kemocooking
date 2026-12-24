@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using Unity.Cinemachine;
+using UnityEngine;
 
 public class CameraManager
 {
@@ -17,7 +18,7 @@ public class CameraManager
         _moveCamera?.MoveCamera(cameraTransform, nextPosition, moveTime);
     }
     //カメラの変更
-    public void ChangeCamera(Camera nextCamera)
+    public void ChangeCamera(CinemachineCamera nextCamera)
     {
         _changeCamera?.ChangeCamera(nextCamera);
     }

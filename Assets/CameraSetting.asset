@@ -12,7 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 680e17d131e04124fafb9613e429c040, type: 3}
   m_Name: CameraSetting
   m_EditorClassIdentifier: Scripts::CameraSetting
-  _defaultCamera: {fileID: 0}
   _defaultCameraPosition: {x: 0, y: 0}
   _moveType: 0
+  _startPosition: {x: 0, y: 0}
+  _fridgePosition: {x: 0, y: 0}
+  _kitchinPosition: {x: 0, y: 0}
   _changeType: 1
