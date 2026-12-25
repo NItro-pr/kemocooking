@@ -46,7 +46,8 @@ public sealed class PauseService : IDisposable
 
     /// <summary>
     /// ゲームを再開する
-    /// TODO: 将来タイトル遷移を実装するときは、シーン読み込み前にも明示的に`Resume()`を呼ぶ
+    /// TODO: PauseServiceを将来シーンをまたぐSingletonに変更した場合、遷移時に明示的に呼び出す
+    /// TODO: タイトル画面で必ず通常速度にしたい場合は、タイトル側の初期化処理で`Time.timeScale = 1f`を設定する
     /// </summary>
     public void Resume()
     {

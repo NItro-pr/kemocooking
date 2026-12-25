@@ -15,6 +15,10 @@ public class MenuUITestLifeTimeScope : LifetimeScope
         // 停止処理を登録
         builder.Register<PauseService>(Lifetime.Scoped);
 
+        // シーン遷移処理
+        // TODO シーンをまたぐフェード演出やローディング画面を実装する段階になったらRoot側で管理する
+        builder.Register<SceneTransitionService>(Lifetime.Scoped);
+
         // 会話UI
         builder.RegisterInstance(dialogueData);
 
