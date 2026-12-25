@@ -8,6 +8,7 @@ using UnityEngine.SceneManagement;
 public sealed class SceneTransitionService
 {
     private const string TitleSceneName = "Title";
+    private const string GameSceneName = "MenuTest";
 
     public bool IsLoading { get; private set; }
 
@@ -17,6 +18,11 @@ public sealed class SceneTransitionService
     public bool TryReturnToTitle()
     {
         return TryLoadScene(TitleSceneName);
+    }
+
+    public bool TryStartGame()
+    {
+        return TryLoadScene(GameSceneName);
     }
 
     private bool TryLoadScene(string sceneName)
