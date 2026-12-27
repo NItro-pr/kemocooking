@@ -163,9 +163,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: db91553ecfe95b4418b32d19e33e1bc6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Scripts::CameraInstaller
-  _cameraSetting: {fileID: 11400000, guid: 35668f28a48a1bf4a8329fe2178a9156, type: 2}
-  _brain: {fileID: 1750340976}
-  _defaultCamera: {fileID: 1750340973}
 --- !u!1 &1750340971
 GameObject:
   m_ObjectHideFlags: 0
@@ -179,6 +176,7 @@ GameObject:
   - component: {fileID: 1750340972}
   - component: {fileID: 1750340975}
   - component: {fileID: 1750340976}
+  - component: {fileID: 1750340977}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -336,6 +334,18 @@ MonoBehaviour:
       m_PostInfinity: 2
       m_RotationOrder: 4
   CustomBlends: {fileID: 0}
+--- !u!114 &1750340977
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1750340971}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1a6f0165dfd8734438f61539a0a04cd3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Scripts::Camera
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

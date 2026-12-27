@@ -1,16 +1,12 @@
-using UnityEngine;
+﻿using UnityEngine;
+using Unity.Cinemachine;
 
-public class Camera : MonoBehaviour
+public class CameraScript : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
+    [SerializeField] private CinemachineBrain _brain;
+    [SerializeField] private CinemachineCamera _initialCamera;
 
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
+    // 読み取り用
+    public CinemachineBrain brain => _brain;
+    public CinemachineCamera initialCamera => _initialCamera;
 }
