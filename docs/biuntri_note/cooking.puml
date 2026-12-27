@@ -1,0 +1,46 @@
+@startuml cooking
+top to bottom direction
+
+package Food {
+  class FoodInstance {}
+}
+
+package Cooking {
+  class CookingService等 {}
+
+  CookingService等 -up-> Food.FoodInstance : 作成
+}
+
+package FoodAnalize {
+  interface IFoodAnalizer {}
+  interface IFoodAnalizerFactory {}
+
+  IFoodAnalizerFactory -up-> Food.FoodInstance
+}
+
+package FoodAnalizeImpl {
+  class FoodAnalizer {}
+  class FoodAnalizerFactory {}
+
+  FoodAnalizer .up.|> FoodAnalize.IFoodAnalizer
+  FoodAnalizerFactory .up.|> FoodAnalize.IFoodAnalizerFactory
+  FoodAnalizerFactory -> FoodAnalizer : 作成
+}
+
+package Character {
+  class Character {}
+
+  interface IEater {}
+
+  Character *-down-> IEater
+}
+
+package FoodEvaluate {
+  class HogeEvaluate{}
+
+  HogeEvaluate .up.|> IEater
+  HogeEvaluate -up-> IFoodAnalizer
+  HogeEvaluate .> FoodAnalizer : "利用"
+}
+
+@enduml
