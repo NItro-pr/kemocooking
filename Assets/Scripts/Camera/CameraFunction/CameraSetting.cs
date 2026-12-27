@@ -52,8 +52,8 @@ public class CameraSetting : ScriptableObject
     [SerializeField] private float _fadeBlendTime = 0.5f;
     [SerializeField] private CinemachineBlendDefinition.Styles _fadeBlendStyle = CinemachineBlendDefinition.Styles.EaseInOut;
     // Instant
-    [Header("Instant")]
-    [Min(0f)]
+    //[Header("Instant")]
+    //[Min(0f)]
 
 
 

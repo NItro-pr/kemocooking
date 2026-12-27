@@ -50,7 +50,7 @@ public class CameraInstantChange : IChangeCamera
         _cinemachine.SetBlend(CinemachineBlendDefinition.Styles.Cut, 0f); // Brendなし
         _cinemachine.SwitchPriority(nextCamera);
 
-        Debug.Log($"Linearでカメラを{nextCamera.name}に変更しました");
+        Debug.Log($"Instantでカメラを{nextCamera.name}に変更しました");
     }
 }
 
