@@ -1,21 +1,26 @@
 @startuml cooking
 top to bottom direction
+hide members
 
 package Food {
   class FoodInstance {}
-}
-
-package Cooking {
-  class CookingService等 {}
-
-  CookingService等 -up-> Food.FoodInstance : 作成
 }
 
 package FoodAnalize {
   interface IFoodAnalizer {}
   interface IFoodAnalizerFactory {}
 
+  IFoodAnalizerFactory -> IFoodAnalizer
   IFoodAnalizerFactory -up-> Food.FoodInstance
+}
+
+package Cooking {
+  class CookingService等 {}
+
+  CookingService等 -up-> Food.FoodInstance : 作成
+
+  ' 位置調整
+  FoodAnalize.IFoodAnalizerFactory -[Hidden]right- CookingService等
 }
 
 package FoodAnalizeImpl {
@@ -40,7 +45,7 @@ package FoodEvaluate {
 
   HogeEvaluate .up.|> IEater
   HogeEvaluate -up-> IFoodAnalizer
-  HogeEvaluate .> FoodAnalizer : "利用"
+  HogeEvaluate .[#gray]right.> FoodAnalizer : 利用(非依存)
 }
 
 @enduml
