@@ -61,19 +61,19 @@ public class CameraSetting : ScriptableObject
 
 
     // 以下、変数の引き渡し用
-    public MoveType DefaultMoveType => _defaultMoveType;
-    public ChangeType DefaultChangeType => _defaultChangeType;
-    public Vector2 DefaultCameraPosition => _defaultCameraPosition;
-    public float DefaultCameraZ => _defaultCameraZ;
-    public int ActivePriority => _activePriority;
-    public int InactivePriority => _inactivePriority;
+    public MoveType defaultMoveType => _defaultMoveType;
+    public ChangeType defaultChangeType => _defaultChangeType;
+    public Vector2 defaultCameraPosition => _defaultCameraPosition;
+    public float defaultCameraZ => _defaultCameraZ;
+    public int activePriority => _activePriority;
+    public int inactivePriority => _inactivePriority;
 
-    public float LinearMoveTime => _linearMoveTime;
-    public float EasingMoveTime => _easingMoveTime;
-    public AnimationCurve EasingCurve => _easingCurve;
+    public float linearMoveTime => _linearMoveTime;
+    public float easingMoveTime => _easingMoveTime;
+    public AnimationCurve easingCurve => _easingCurve;
 
-    public float FadeBlendTime => _fadeBlendTime;
-    public CinemachineBlendDefinition.Styles FadeBlendStyle => _fadeBlendStyle;
+    public float fadeBlendTime => _fadeBlendTime;
+    public CinemachineBlendDefinition.Styles fadeBlendStyle => _fadeBlendStyle;
 
 
     //public CinemachineCamera camera => _camera; //

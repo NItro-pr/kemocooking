@@ -1,6 +1,8 @@
 ﻿using UnityEngine;
 using Unity.Cinemachine;
 
+
+// MainCameraに貼り付ける用のScript 
 public class CameraScript : MonoBehaviour
 {
     [SerializeField] private CinemachineBrain _brain;

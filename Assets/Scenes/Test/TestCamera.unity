@@ -346,6 +346,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1a6f0165dfd8734438f61539a0a04cd3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Scripts::Camera
+  _brain: {fileID: 1750340976}
+  _initialCamera: {fileID: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
