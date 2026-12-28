@@ -1,0 +1,16 @@
+{
+    "name": "FoodAnalizer",
+    "rootNamespace": "",
+    "references": [
+        "GUID:c85d858724e54a61a4cd8128fbb4385d"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
