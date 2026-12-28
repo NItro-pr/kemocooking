@@ -28,7 +28,7 @@ public class CameraCinemachine
     {
         if (nextCamera == null || nextCamera == currentCamera) return;
         StopMoveCoroutine(); // 切り替え後にカメラが動くのを避ける
-        if (currentCamera == null)
+        if (currentCamera != null)
         {
             currentCamera.Priority = _setting.inactivePriority;
         }

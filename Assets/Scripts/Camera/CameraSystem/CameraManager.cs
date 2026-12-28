@@ -1,11 +1,10 @@
 ﻿using System.Collections.Generic; //
 using System.Linq; //
 using Unity.Cinemachine;
-using Unity.Plastic.Newtonsoft.Json.Serialization;
 using UnityEngine;
 public interface ICameraChanger
 {
-    void ChangeTo(CinemachineCamera NextCamera);
+    void ChangeTo(CinemachineCamera nextCamera);
 }
 public interface ICameraMover
 {
@@ -21,12 +20,12 @@ public class CameraManager : ICameraChanger, ICameraMover
     public CameraManager(
         IReadOnlyList<IChangeCamera> changeDict,
         IReadOnlyList<IMoveCamera> moveDict,
-        CameraSetting _setting
+        CameraSetting setting
     )
     {
         _changeDict = changeDict.ToDictionary(x => x.Type);
         _moveDict = moveDict.ToDictionary(x => x.Type);
-        _setting = _setting;
+        _setting = setting;
     }
 
     public void ChangeCamera(CinemachineCamera nextCamera, ChangeType? type = null)
@@ -45,8 +44,8 @@ public class CameraManager : ICameraChanger, ICameraMover
         MoveType targetType = type ?? _setting.defaultMoveType;
         float duration = moveTime ?? targetType switch
         {
-            MoveType.Linear => _setting,linearMoveTime,
-            MoveType.Easing => _setting.easingMoveType,
+            MoveType.Linear => _setting.linearMoveTime,
+            MoveType.Easing => _setting.easingMoveTime,
             _ => 0f
         };
 

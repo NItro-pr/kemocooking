@@ -55,6 +55,8 @@ public class CameraLinearMove : IMoveCamera
 
     
 }
+
+
 // イージング
 public class CameraEasingMove : IMoveCamera
 {
@@ -72,7 +74,8 @@ public class CameraEasingMove : IMoveCamera
         {
             _cinemachine.StopMoveCoroutine();
             _cinemachine.SetPosition(nextPosition);
-            Debug.Log($"Linearでカメラが{nextPosition}に移動しました");
+            Debug.Log($"Easingでカメラが{nextPosition}に移動しました");
+            return;
         }
         _cinemachine.StartMoveCoroutine(MoveRoutine(nextPosition, moveTime));
     }

@@ -18,8 +18,8 @@ MonoBehaviour:
   _defaultCameraZ: -10
   _activePriority: 10
   _inactivePriority: 0
-  _linearMoveTime: 0.5
-  _easingMoveTime: 0.5
+  _linearMoveTime: 0.3
+  _easingMoveTime: 0.3
   _easingCurve:
     serializedVersion: 2
     m_Curve:

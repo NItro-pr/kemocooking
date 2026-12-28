@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using System.Collections.Generic;
+using UnityEngine;
 using VContainer;
 using VContainer.Unity;
 
@@ -26,22 +27,23 @@ public class CameraInstaller : MonoBehaviour
 
         builder.RegisterBuildCallback(resolver =>
         {
-            var changers = FindObjectsByType<CameraTapToChange>(
-                FindObjectsInactive.Include,
-                FindObjectsSortMode.None
-                );
-            foreach (var target in changers)
-            {
-                resolver.Inject(target);
-            }
+            var rootObjects = gameObject.scene.GetRootGameObjects();
+            var changers = new List<CameraTapToChange>();
+            var movers = new List<CameraTapToMove>();
 
-            var movers = FindObjectsByType<CameraTapToMove>(
-                FindObjectsInactive.Include,
-                FindObjectsSortMode.None
-            );
-            foreach (var target in movers)
+            foreach (var root in rootObjects)
             {
-                resolver.Inject(target);
+                root.GetComponentsInChildren(true, changers);
+                foreach (var target in changers)
+                {
+                    resolver.Inject(target);
+                }
+
+                root.GetComponentsInChildren(true, movers);
+                foreach (var target in movers)
+                {
+                    resolver.Inject(target);
+                }
             }
         });
     }
