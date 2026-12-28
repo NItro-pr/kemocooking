@@ -37,12 +37,13 @@ indent_size = 4
 indent_style = space
 indent_size = 2
 
-[*.cs]
+[Assets/Scripts/**/*.cs]
 
 # C# Standards
 dotnet_diagnostic.CS1998.severity = none # This async method lacks 'await' operators and will run synchronously. Consider using the 'await' operator to await non-blocking API calls, or 'await Task.Run(...)' to do CPU-bound work on a background thread.
 
 # # Nullable Reference Types
+dotnet_diagnostic.CS8618.severity = none
 # dotnet_diagnostic.CS8618.severity = error # Non-nullable field is uninitialized. Consider declaring as nullable.
 # dotnet_diagnostic.CS8604.severity = error # Possible null reference argument.
 # dotnet_diagnostic.CS8629.severity = error # Nullable value type may be null.

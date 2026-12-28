@@ -22,5 +22,7 @@ public class TextUITestLifetimeScope : LifetimeScope
         // ゲーム開始時の処理を登録
         builder.RegisterEntryPoint<DialogueTestEntryPoint>(
             Lifetime.Scoped);
+
+        builder.Register<PauseService>(Lifetime.Scoped);
     }
 }

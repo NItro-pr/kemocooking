@@ -5,12 +5,12 @@ public sealed class DialogueViewModel : IDisposable
 {
     //ReactivePropertyを使用して現在表示しているセリフを管理
     //Currentがnullの場合は、会話ウィンドウを閉じている状態とする
-    private readonly ReactiveProperty<DialogueLine> current = new(null);
+    private readonly ReactiveProperty<DialogueLine?> current = new(null);
 
     private DialogueLine[] lines = Array.Empty<DialogueLine>();
     private int index;
 
-    public ReadOnlyReactiveProperty<DialogueLine> Current => current;
+    public ReadOnlyReactiveProperty<DialogueLine?> Current => current;
 
     public void Show(params DialogueLine[] dialogue)
     {

@@ -18,6 +18,9 @@ public sealed class RootLifetimeScope : LifetimeScope
                 "RootLifetimeScope に AudioMixer を設定してください。");
         }
 
+        // 一時停止管理
+        builder.Register<PauseService>(Lifetime.Scoped);
+
         // ゲーム設定
         builder.Register<GameSettings>(Lifetime.Singleton);
 
