@@ -26,7 +26,22 @@ public class CameraCinemachine
     // カメラの切り替え処理
     public void SwitchPriority(CinemachineCamera nextCamera)
     {
-        if (nextCamera == null || nextCamera == currentCamera) return;
+        if (nextCamera == null )
+        {
+            Debug.Log($"切り替え先のカメラ{nextCamera}がnullです.");
+            return;
+        }
+        if (nextCamera == currentCamera )
+        {
+            Debug.Log($"切り替え先のカメラ{nextCamera}は現在のカメラと同じです.");
+            CancelActiveBlend();
+            return;
+        }
+        if (!nextCamera.isActiveAndEnabled)
+        {
+            Debug.Log($"切り替え先のカメラ{nextCamera}が無効です.");
+            return;
+        }
         StopMoveCoroutine(); // 切り替え後にカメラが動くのを避ける
         if (currentCamera != null)
         {
@@ -37,10 +52,17 @@ public class CameraCinemachine
     }
 
     // カメラのブレンド
-    public void SetBlend(CinemachineBlendDefinition.Styles style, float time)
+    public void SetDefaultBlend(CinemachineBlendDefinition.Styles style, float time)
     {
         if (_brain == null) return;
         _brain.DefaultBlend = new CinemachineBlendDefinition(style, time);
+    }
+
+    // カメラのブレンドをしない
+    public void CancelActiveBlend()
+    {
+        if (_brain == null || _brain.ActiveBlend == null) return;
+        _brain.ActiveBlend = null;
     }
 
     // カメラの位置調整

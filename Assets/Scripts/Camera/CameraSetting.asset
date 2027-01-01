@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c9e12f9d1004104468fcf76e5440bc4f, type: 3}
   m_Name: CameraSetting
   m_EditorClassIdentifier: Scripts::CameraSetting
-  _defaultMoveType: 0
+  _defaultMoveType: 1
   _defaultChangeType: 0
   _defaultCameraPosition: {x: 0, y: 0}
   _defaultCameraZ: -10
@@ -24,7 +24,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Curve:
     - serializedVersion: 3
-      time: 0
+      time: -0.014583588
       value: 0
       inSlope: 0
       outSlope: 0
@@ -32,6 +32,24 @@ MonoBehaviour:
       weightedMode: 0
       inWeight: 0
       outWeight: 0
+    - serializedVersion: 3
+      time: 0.32676297
+      value: 0.1190973
+      inSlope: 1.1857942
+      outSlope: 1.1857942
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 0.6876861
+      value: 0.87510616
+      inSlope: 1.3018295
+      outSlope: 1.3018295
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
     - serializedVersion: 3
       time: 1
       value: 1

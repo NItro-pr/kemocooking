@@ -25,7 +25,7 @@ public class CameraFadeChange : IChangeCamera
     {
         if (nextCamera == null) return;
 
-        _cinemachine.SetBlend(_setting.fadeBlendStyle, _setting.fadeBlendTime);
+        _cinemachine.SetDefaultBlend(_setting.fadeBlendStyle, _setting.fadeBlendTime);
         _cinemachine.SwitchPriority(nextCamera);
         Debug.Log($"Fadeでカメラを{nextCamera.name}に変更しました");
     }
@@ -47,7 +47,7 @@ public class CameraInstantChange : IChangeCamera
     {
         if (nextCamera == null) return;
 
-        _cinemachine.SetBlend(CinemachineBlendDefinition.Styles.Cut, 0f); // Brendなし
+        _cinemachine.SetDefaultBlend(CinemachineBlendDefinition.Styles.Cut, 0f); // Brendなし
         _cinemachine.SwitchPriority(nextCamera);
 
         Debug.Log($"Instantでカメラを{nextCamera.name}に変更しました");
