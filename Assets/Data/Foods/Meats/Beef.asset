@@ -19,3 +19,5 @@ MonoBehaviour:
   processedSprites:
   - method: 1
     sprite: {fileID: -9120715744973008629, guid: 59fd6f9f12f760246975a7e28be1e062, type: 3}
+  - method: 3
+    sprite: {fileID: 223746219509235954, guid: 7009688a9c3fc9d4e8a4858f8963ca3e, type: 3}
