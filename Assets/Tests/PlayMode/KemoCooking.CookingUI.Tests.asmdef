@@ -1,0 +1,12 @@
+{
+  "name": "KemoCooking.CookingUI.Tests",
+  "references": [
+    "Scripts",
+    "KemoCooking.Cooking",
+    "UnityEngine.UI",
+    "Unity.TextMeshPro"
+  ],
+  "optionalUnityReferences": [
+    "TestAssemblies"
+  ]
+}

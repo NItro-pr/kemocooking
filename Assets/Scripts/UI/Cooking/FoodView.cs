@@ -1,5 +1,4 @@
 ﻿using R3;
-using System.Linq;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
@@ -8,7 +7,7 @@ using VContainer;
 /// <summary>
 /// 食材側のドラッグ処理
 /// </summary>
-[RequireComponent(typeof(Image))]
+[RequireComponent(typeof(Image), typeof(FoodIconView))]
 [RequireComponent(typeof(CanvasGroup))]
 public sealed class FoodView : MonoBehaviour,
     IBeginDragHandler,
@@ -18,23 +17,23 @@ public sealed class FoodView : MonoBehaviour,
     [Header("食材データ")]
     [SerializeField] private FoodData foodData;
 
-    private Image image;
+    private FoodIconView icon;
     private CanvasGroup canvasGroup;
     private Canvas canvas;
 
-    private FoodViewModel viewModel;
+    internal FoodViewModel ViewModel { get; private set; }
 
     private RectTransform rectTransform;
     private Vector2 startPosition;
 
+    public FoodInstance? CurrentFood => ViewModel.CurrentFood.CurrentValue;
+
     [Inject]
     public void Construct(FoodViewModel viewModel)
     {
-        this.viewModel = viewModel;
+        ViewModel = viewModel;
 
-        //表示に必要なものを取得
-        // image は Subscribe の Render で使われるためそれより先に取得しておく
-        image = GetComponent<Image>();
+        icon = GetComponent<FoodIconView>();
         canvasGroup = GetComponent<CanvasGroup>();
         canvas = GetComponentInParent<Canvas>();
         rectTransform = GetComponent<RectTransform>();
@@ -50,18 +49,15 @@ public sealed class FoodView : MonoBehaviour,
 
     public void Cook(CookingMethod method)
     {
-        viewModel.Cook(method);
+        ViewModel.Cook(method);
     }
-
 
     private void Render(FoodInstance? food)
     {
-        if (food == null) return;
-
-        var originalFood = food.GetBaseIngredients()
-            .First().BaseFood;
-
-        image.sprite = originalFood.GetSprite(food.Method);
+        // ドロップ後も OnEndDrag が届くように GameObject は有効なままにする。
+        canvasGroup.alpha = food == null ? 0 : 1;
+        canvasGroup.blocksRaycasts = food != null;
+        if (food != null) icon.Render(food);
     }
 
     public void OnBeginDrag(PointerEventData eventData)
@@ -82,11 +78,11 @@ public sealed class FoodView : MonoBehaviour,
     {
         rectTransform.anchoredPosition = startPosition;
 
-        canvasGroup.blocksRaycasts = true;
+        canvasGroup.blocksRaycasts = CurrentFood != null;
     }
 
     public void SetIcon(Sprite sprite)
     {
-        image.sprite = sprite;
+        GetComponent<Image>().sprite = sprite;
     }
 }
