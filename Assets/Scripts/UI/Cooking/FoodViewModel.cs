@@ -1,7 +1,7 @@
 ﻿using R3;
 using System;
 
-public class CookingViewModel : IDisposable
+public class FoodViewModel : IDisposable
 {
     private readonly CookingService cooking;
 
@@ -9,7 +9,7 @@ public class CookingViewModel : IDisposable
 
     public ReadOnlyReactiveProperty<FoodInstance?> CurrentFood => currentFood;
 
-    public CookingViewModel(CookingService cooking)
+    public FoodViewModel(CookingService cooking)
     {
         this.cooking = cooking;
     }

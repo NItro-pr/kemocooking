@@ -11,18 +11,8 @@ public class CookingLifetimeScope : LifetimeScope
         //調理処理
         builder.Register<CookingService>(Lifetime.Scoped);
 
-        //ViewModel
-        builder.Register<CookingViewModel>(Lifetime.Scoped);
+        //ViewModel, 食材ごとに新しく生成
+        builder.Register<FoodViewModel>(Lifetime.Transient);
 
-        //View
-        builder.RegisterComponentInHierarchy<FoodView>();
-        builder.RegisterComponentInHierarchy<CookingToolView>();
-
-        //食材の初期化
-        builder.RegisterBuildCallback(container =>
-        {
-            var viewModel = container.Resolve<CookingViewModel>();
-            viewModel.Initialize(carrot);
-        });
     }
 }

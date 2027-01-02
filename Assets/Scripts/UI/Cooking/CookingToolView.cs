@@ -1,6 +1,5 @@
 ﻿using UnityEngine;
 using UnityEngine.EventSystems;
-using VContainer;
 
 /// <summary>
 /// ドロップを受け取る
@@ -8,14 +7,6 @@ using VContainer;
 public class CookingToolView : MonoBehaviour, IDropHandler
 {
     [SerializeField] private CookingMethod method;
-
-    private CookingViewModel viewModel;
-
-    [Inject]
-    public void Construct(CookingViewModel viewModel)
-    {
-        this.viewModel = viewModel;
-    }
 
     public void OnDrop(PointerEventData eventData)
     {
@@ -27,6 +18,6 @@ public class CookingToolView : MonoBehaviour, IDropHandler
 
         Debug.Log($"{method}で調理します");
 
-        viewModel.Cook(method);
+        foodView.Cook(method);
     }
 }
