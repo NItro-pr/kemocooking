@@ -12,7 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 33606d1195ba4e9b823648f4b42df45a, type: 3}
   m_Name: Carrot
   m_EditorClassIdentifier: KemoCooking.Cooking::FoodData
-  foodName: "にんじん"
+  foodName: "\u306B\u3093\u3058\u3093"
   category: 0
-  icon: {fileID: 0}
+  icon: {fileID: 6127191632613978027, guid: f48693031d841834db2f2fe8f976bf44, type: 3}
   defaultAmount: 100
+  processedSprites:
+  - method: 1
+    sprite: {fileID: -4858664976667166984, guid: b3e8f66d2b0af2f4ea3ad03ad4670a91, type: 3}

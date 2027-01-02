@@ -6,6 +6,7 @@ public sealed class CookingService
 {
     private readonly List<FoodInstance> foods = new();
 
+    /// <summary>調理台にあり、器具への投入や直接調理に使える食材。</summary>
     public IReadOnlyList<FoodInstance> AvailableFoods { get; }
 
     public CookingService()
@@ -23,6 +24,17 @@ public sealed class CookingService
         return instance;
     }
 
+    // 食材は調理台か、いずれか1つの器具だけが保持する。
+    internal bool TryTake(FoodInstance food) => foods.Remove(food);
+
+    internal void ReturnToTable(FoodInstance food) => foods.Add(food);
+
+    internal static void ValidateMethod(CookingMethod method)
+    {
+        if (method == CookingMethod.None || !Enum.IsDefined(typeof(CookingMethod), method))
+            throw new ArgumentOutOfRangeException(nameof(method));
+    }
+
     /// <summary>
     /// 調理を実行する
     /// </summary>
@@ -34,8 +46,17 @@ public sealed class CookingService
     /// <exception cref="InvalidOperationException"></exception>
     public FoodInstance Cook(CookingMethod method, params FoodInstance[] ingredients)
     {
-        if (method == CookingMethod.None || !Enum.IsDefined(typeof(CookingMethod), method))
-            throw new ArgumentOutOfRangeException(nameof(method));
+        return CookFrom(foods, method, ingredients);
+    }
+
+    internal FoodInstance CookAll(CookingMethod method, List<FoodInstance> contents)
+    {
+        return CookFrom(contents, method, contents.ToArray());
+    }
+
+    private FoodInstance CookFrom(List<FoodInstance> source, CookingMethod method, FoodInstance[] ingredients)
+    {
+        ValidateMethod(method);
         if (ingredients == null || ingredients.Length == 0)
             throw new ArgumentException("食材が必要です。", nameof(ingredients));
         if (method == CookingMethod.Cut && ingredients.Length != 1)
@@ -46,13 +67,13 @@ public sealed class CookingService
         {
             if (ingredient == null || !selected.Add(ingredient))
                 throw new ArgumentException("食材が未指定または重複しています。", nameof(ingredients));
-            if (!foods.Contains(ingredient))
+            if (!source.Contains(ingredient))
                 throw new InvalidOperationException("調理台にない食材は使用できません。");
         }
 
         // 重量の計算も含め、調理結果が確定するまで元の食材を消費しない。
         var result = new FoodInstance(method, ingredients);
-        foods.RemoveAll(selected.Contains);
+        source.RemoveAll(selected.Contains);
         foods.Add(result);
         return result;
     }

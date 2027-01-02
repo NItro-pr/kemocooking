@@ -12,7 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 33606d1195ba4e9b823648f4b42df45a, type: 3}
   m_Name: Egg
   m_EditorClassIdentifier: KemoCooking.Cooking::FoodData
-  foodName: "卵"
+  foodName: "\u5375"
   category: 6
-  icon: {fileID: 0}
+  icon: {fileID: -2481212418163131223, guid: 6a383e1fa9b6b234eaa0eaf88768248f, type: 3}
   defaultAmount: 50
+  processedSprites: []
